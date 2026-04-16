@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ian Gabriel M. Mestidio · Computer Engineering Portfolio & Resume</title>
+  <!-- Google Fonts + Font Awesome 6 (free) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef2f5;
+      font-family: 'Inter', sans-serif;
+      color: #1e2a3e;
+      line-height: 1.45;
+      padding: 2rem 1.5rem;
+    }
+
+    .resume-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    /* header area with flex for picture on the right side of name */
+    .resume-header {
+      background: linear-gradient(135deg, #0b2b3b 0%, #1c4e6e 100%);
+      padding: 1.5rem 2rem;
+      color: white;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .header-info {
+      flex: 1;
+    }
+
+    .name {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.35rem;
+      line-height: 1.2;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0.85;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .subhead i {
+      margin-right: 6px;
+      width: 1.2rem;
+    }
+
+    /* profile picture styling - placed on the right side of the name */
+    .profile-pic {
+      flex-shrink: 0;
+    }
+
+    .profile-pic img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .profile-pic img:hover {
+      transform: scale(1.02);
+    }
+
+    /* two column layout */
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 34% 66%;
+      gap: 0;
+    }
+
+    /* LEFT SIDEBAR */
+    .sidebar {
+      background: #f9fafc;
+      border-right: 1px solid #e4e9f0;
+      padding: 2rem 1.8rem;
+    }
+
+    .sidebar-section {
+      margin-bottom: 2rem;
+    }
+
+    .sidebar-section h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #1e4a6b;
+      border-left: 4px solid #2c7da0;
+      padding-left: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .contact-info i {
+      width: 24px;
+      color: #2c7da0;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .skill-tags span {
+      background: #e4edf2;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1e4a6b;
+    }
+
+    .ref-item {
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .ref-name {
+      font-weight: 700;
+      color: #0f3b4f;
+    }
+
+    .ref-title, .ref-school {
+      font-size: 0.8rem;
+      color: #4b5e6c;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eef2f7;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      text-decoration: none;
+      color: #1e4a6b;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      transition: 0.2s;
+    }
+
+    .social-links a:hover {
+      background: #d4e2ed;
+      color: #0b3b4f;
+    }
+
+    /* RIGHT CONTENT */
+    .main-content {
+      padding: 2rem 2rem 2rem 1.8rem;
+      background: white;
+    }
+
+    .section {
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0f3b4f;
+      border-bottom: 3px solid #cbdde6;
+      padding-bottom: 6px;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+    }
+
+    .subsection-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 1rem 0 0.6rem 0;
+      color: #1f5e7e;
+      background: #f0f5f9;
+      padding: 4px 8px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    .edu-item, .research-item, .project-item {
+      margin-bottom: 1rem;
+    }
+
+    .edu-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .date-badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #5f7f9a;
+      margin-left: 6px;
+    }
+
+    .course-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .course-list li {
+      background: #eef2f8;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+    }
+
+    ul.styled-list {
+      padding-left: 1.4rem;
+      margin: 0.5rem 0;
+    }
+
+    ul.styled-list li {
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .grid-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .honor-tag {
+      background: #eef2fa;
+      border-left: 3px solid #2c7da0;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    hr {
+      margin: 12px 0;
+      border: 0;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    /* Responsive: picture stacks above or on the side */
+    @media (max-width: 850px) {
+      .resume-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid #e4e9f0;
+      }
+      .resume-header {
+        padding: 1.5rem;
+      }
+      .name {
+        font-size: 2rem;
+      }
+      .main-content {
+        padding: 1.8rem;
+      }
+      .header-flex {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .header-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+      .profile-pic img {
+        width: 95px;
+        height: 95px;
+      }
+      .subhead {
+        justify-content: center;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .resume-container {
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .sidebar {
+        background: #fafcff;
+      }
+      .social-links a {
+        text-decoration: none;
+        background: #f0f0f0;
+      }
+    }
+
+    .icon-margin {
+      margin-right: 6px;
+    }
+    .compact-list li {
+      margin-bottom: 5px;
+    }
+    .sub-list {
+      margin-left: 1rem;
+    }
+  </style>
+</head>
+<body>
+<div class="resume-container">
+  <!-- Header with picture on the right side of name (flex row) -->
+  <div class="resume-header">
+    <div class="header-flex">
+      <div class="header-info">
+        <div class="name">Ian Gabriel M. Mestidio</div>
+        <div class="subhead">
+          <span><i class="fas fa-map-marker-alt"></i> Pob. Ilawod, Cuartero, Capiz</span>
+          <span><i class="fas fa-phone-alt"></i> 0921 981 4630</span>
+          <span><i class="fas fa-envelope"></i> mestidio.ianmcpe1996@gmail.com</span>
+        </div>
+        <div style="margin-top: 0.8rem; font-size: 0.9rem; opacity: 0.9; max-width: 85%;">
+          <i class="fas fa-star-of-life"></i> Dedicated Computer Engineering student · Consistent honor awardee · Leadership & technical drive
+        </div>
+      </div>
+      <!-- Profile picture positioned to the right of the name -->
+      <div class="profile-pic">
+        <!-- Replace the src URL with your actual photo. You can use a local file like "my-photo.jpg" or any image link -->
+        <img src="img/mypicture.png"
+             alt="Ian Gabriel Mestidio profile picture"
+             title="Ian Gabriel Mestidio">
+        <!-- 💡 TIP: Replace the 'src' attribute above with your own image URL (e.g., 'images/profile.jpg' or online link). 
+             The current placeholder uses a stylish initial avatar. To use your own photo, simply change the src. -->
+      </div>
+    </div>
+  </div>
+
+  <div class="resume-grid">
+    <!-- LEFT SIDEBAR: Contact, Skills, Languages, References, Links -->
+    <div class="sidebar">
+      <!-- Contact details (compact) -->
+      <div class="sidebar-section contact-info">
+        <h3><i class="fas fa-address-card"></i> Contact</h3>
+        <p><i class="fas fa-phone"></i> +63 921 981 4630</p>
+        <p><i class="fas fa-envelope"></i> mestidio.ianm11a@gmail.com</p>
+        <p><i class="fas fa-envelope-open-text"></i> mestidio.ianmcpe1996@gmail.com</p>
+      </div>
+
+      <!-- Skills -->
+      <div class="sidebar-section">
+        <h3><i class="fas fa-code"></i> Technical & Soft Skills</h3>
+        <div class="skill-tags">
+          <span>Python</span><span>Java</span><span>C++</span><span>Arduino</span><span>VHDL</span>
+          <span>HTML/CSS/JS</span><span>PHP</span><span>MySQL</span><span>JQuery</span>
+          <span>VB.NET</span><span>Assembly</span><span>IoT (C++)</span><span>Cisco Packet Tracer</span>
+          <span>Hardware Troubleshooting</span><span>Critical Thinking</span><span>Leadership</span>
+          <span>Math Problem-Solving</span><span>Basic Hacking/CTF</span><span>Artistry</span>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div class="sidebar-section">
+        <h3><i class="fas fa-language"></i> Languages</h3>
+        <div class="skill-tags">
+          <span>English (Fluent)</span><span>Hiligaynon (Native)</span><span>Tagalog (Fluent)</span>
+        </div>
+      </div>
+
+      <!-- Character References -->
+      <div class="sidebar-section">
+        <h3><i class="fas fa-users"></i> References</h3>
+        <div class="ref-item"><span class="ref-name">Mr. Christian Oropeo</span><br><span class="ref-title">ICT Teacher</span><br><span class="ref-school">Cuartero National High School, Capiz</span></div>
+        <div class="ref-item"><span class="ref-name">Ms. Kirsten Diel</span><br><span class="ref-title">LIT & MIL Former Teacher, Adviser</span><br><span class="ref-school">WIT Senior High School, Iloilo City</span></div>
+        <div class="ref-item"><span class="ref-name">Mr. Albert Triñagan</span><br><span class="ref-title">WITSHS Principal</span><br><span class="ref-school">Western Institute of Technology, Iloilo</span></div>
+        <div class="ref-item"><span class="ref-name">Mr. Mark Glen Guides</span><br><span class="ref-title">CpE Instructor & Head</span><br><span class="ref-school">Western Institute of Technology</span></div>
+      </div>
+
+      <!-- Links & Social -->
+      <div class="sidebar-section">
+        <h3><i class="fas fa-link"></i> Online Profiles</h3>
+        <div class="social-links">
+          <a href="https://www.facebook.com/ian.mestidio" target="_blank"><i class="fab fa-facebook-f"></i> Facebook</a>
+          <a href="https://www.instagram.com/iyano_oo/" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT MAIN CONTENT: Summary, Education, Research, Projects, Achievements & Leadership -->
+    <div class="main-content">
+      <!-- Summary -->
+      <div class="section">
+        <div class="section-title">Profile Summary</div>
+        <p style="font-size: 0.95rem; line-height: 1.5;">Dedicated and goal-oriented Computer Engineering student and consistent honor awardee at Western Institute of Technology, maintaining academic scholarship status since second year. Graduated Senior High School with High Honors and recognized for research excellence. Experienced leader in Sangguniang Kabataan and Student Government. Proficient in programming and hardware implementation; highly driven to contribute technical expertise and dedication to quality in an entry-level engineering or IT role while pursuing ongoing professional development.</p>
+      </div>
+
+      <!-- Education -->
+      <div class="section">
+        <div class="section-title">Education</div>
+        <div class="edu-item"><span class="edu-title">🎓 Bachelor of Science in Computer Engineering</span> <span class="date-badge">2022 – Present</span><br>Western Institute of Technology, Iloilo<br>
+          <ul class="course-list"><li>Operating Systems</li><li>Microcontrollers</li><li>Programming</li><li>Computer Hardware</li><li>Logic Circuits</li></ul>
+        </div>
+        <div class="edu-item"><span class="edu-title">📘 STEM – Engineering Strand</span> <span class="date-badge">2020 – 2022</span><br>Western Institute of Technology Senior High School · With High Honors<br>
+          <ul class="course-list"><li>Engineering Fundamentals</li><li>Mathematics</li><li>Circuit Analysis</li><li>Basic Breadboarding</li></ul>
+        </div>
+        <div class="edu-item"><span class="edu-title">Junior High School</span> <span class="date-badge">2016 – 2020</span><br>Cuartero National High School · With Honors (G7-8) & High Honors (G9-10)</div>
+        <div class="edu-item"><span class="edu-title">Elementary</span> <span class="date-badge">2010 – 2016</span><br>Cuartero Central School</div>
+      </div>
+
+      <!-- Research Experience -->
+      <div class="section">
+        <div class="section-title">Research Experience</div>
+        <ul class="styled-list">
+          <li><strong>Alert-On:</strong> A GPS and SMS Based Distress Alert Device (WIT)</li>
+          <li><strong>Perception on Building Solar-Powered Streetlights</strong> at Brgy. Malagab I, Cuartero, Capiz (WIT)</li>
+          <li><strong>Use of <em>Allium cepa</em> (ONION) and <em>Allium sativum</em> (GARLIC) Extracts</strong> as Insect Repellent/Larvicide</li>
+        </ul>
+      </div>
+
+      <!-- Projects -->
+      <div class="section">
+        <div class="section-title">Technical Projects</div>
+        <ul class="styled-list">
+          <li>Point of Sales for Coffee Shop (Visual Basic & MySQL)</li>
+          <li>Local Server Web-Based Inventory System (dessert business) – HTML, PHP, JS, CSS, MySQL, JQuery</li>
+          <li>Local Server Web-Based Inventory System for laboratory equipments – (HTML, PHP, JS, CSS, MySQL, JQuery)</li>
+          <li>HTML Simple Projects & Arduino Simple Projects (C++)</li>
+          <li>IoT based Projects (C++)</li>
+        </ul>
+      </div>
+
+      <!-- ACADEMIC ACHIEVEMENTS, RECOGNITIONS & EXTRACURRICULAR (merged) -->
+      <div class="section">
+        <div class="section-title">Honors, Leadership & Achievements</div>
+        
+        <!-- Academic recognitions -->
+        <div class="subsection-title"><i class="fas fa-graduation-cap"></i> Academic Honors</div>
+        <div class="grid-badges">
+          <span class="honor-tag">🏅 Cum Laude (2026)</span>
+          <span class="honor-tag">🏆 Most Outstanding College Graduate (2026)</span>
+          <span class="honor-tag">⭐ President's Award for Academic Excellence (2026)</span>
+          <span class="honor-tag">⚡ ICpEP Excellence Award (2026)</span>
+          <span class="honor-tag">📚 Academic Scholar (2023–Present)</span>
+          <span class="honor-tag">🎓 With High Honors (G9–12)</span>
+          <span class="honor-tag">📖 With Honors (G7-8)</span>
+          <span class="honor-tag">🔬 Research Awardee (2022)</span>
+        </div>
+
+        <!-- Organizational Positions -->
+        <div class="subsection-title"><i class="fas fa-users"></i> Organizational Leadership</div>
+        <ul class="styled-list compact-list">
+          <li><strong>WIT's President's Award for Leadership</strong> (Leadership Recognition)</li>
+          <li>Auditor – Mechatronics and Robotics Society of the Philippines Junior Officers (2025)</li>
+          <li>Secretary – WIT Student Government (2025-2026)</li>
+          <li>Internal Auditor – WIT Student Government (2024-2026)</li>
+          <li>2nd Year Representative – ACES – WIT (2023-2024)</li>
+          <li>Former Budget Committee Officer – WIT Teatro Primiero (2022-2023)</li>
+        </ul>
+
+        <!-- Chairmanships -->
+        <div class="subsection-title"><i class="fas fa-chalkboard-user"></i> Chairmanships</div>
+        <ul class="styled-list compact-list">
+          <li>Chairman – Pagkilala Awards, WIT</li>
+          <li>Chairman – Pahampang in College Days (2025-2026)</li>
+          <li>Chairman – Bloom Booth, Grand Acquaintance Party (2025-2026)</li>
+          <li>Chairman – WIT Campus Tour (2025-2026)</li>
+          <li>Chairman – Donation Drive for Fire Victims, Brgy. Magsaysay Village, Iloilo City (2025)</li>
+          <li>Chairman – WIT Grand Acquaintance Party (2024-2025)</li>
+          <li>Peer Facilitator – Cuartero National High School (2019)</li>
+        </ul>
+
+        <!-- Co-Chairmanships -->
+        <div class="subsection-title"><i class="fas fa-handshake"></i> Co-Chairmanships</div>
+        <ul class="styled-list compact-list">
+          <li>Co-Chair – Leadership Training & Strategic Planning (2024-2025)</li>
+          <li>Co-Chair – December Battle of the Bands (2024-2025)</li>
+          <li>Co-Chair – 61st College Days Students' Night (2024-2025)</li>
+        </ul>
+
+        <!-- Extracurricular & Competitions -->
+        <div class="subsection-title"><i class="fas fa-trophy"></i> Competitions & Extracurriculars</div>
+        <ul class="styled-list compact-list">
+          <li>🥈 1st Runner Up – ICpEP Region 6 CpE Challenge (Logic Circuits Competition) 2026</li>
+          <li>🎯 Participant – Trend Micro University Capture the Flag Online (2024, 2025)</li>
+          <li>🏅 4th Team Placer – DICT Regional HackForGov Capture-The-Flag Competition (July 2024)</li>
+          <li>📈 7th Individual Ranking – DICT HackForGov CTF Competition (July 2024)</li>
+          <li>💻 Participant – ICPEP Regional (Region VI) Programming Challenge (March 2024)</li>
+          <li>🏁 Finalist – Metrobank MTAP DepEd Math Challenge Division Team Finals (2019-2021)</li>
+          <li>🌍 Lingkod Bayan Service (2019-2024) & Clean Up Drive Sa Bagong Pilipinas (2024)</li>
+          <li>🌿 5th Place – Enviro Trek 2019 Capiz Division YES-O Camp (2019)</li>
+          <li>🔬 4th Place – CONVERGENCE 2019 Capiz Division Scilympics (2019)</li>
+          <li>🏆 1st Place – JHS & SHS Online Techno Quiz (TECHNOLYMPICS 2019)</li>
+          <li>🎤 Tagis-Talino Participant – Cuartero NHS (2019)</li>
+          <li>🧠 Life Skills Convention for Peer Facilitators (2018)</li>
+          <li>🥉 3rd Place – Plenary 2, YES-O Division Camp (2017)</li>
+          <li>✨ Participant – Various leadership seminars, Peer Facilitation, and volunteer initiatives</li>
+        </ul>
+      </div>
+
+      <!-- Additional notes: Awards summary & misc -->
+      <div class="section">
+        <div class="section-title">Quick Highlights</div>
+        <ul class="styled-list">
+          <li>ICpEP Region VI – CpE Challenge Logic Circuits: 1st Runner Up (2026)</li>
+          <li>Consistent academic scholar + President’s list awardee</li>
+          <li>Hands-on experience: Embedded systems, IoT, full-stack web dev (PHP/MySQL), POS systems</li>
+          <li>Leadership: Student government auditor/secretary, multiple event chairmanships</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- footer note -->
+  <div style="background: #fcfcfc; border-top: 1px solid #e2e8f0; padding: 0.8rem 2rem; font-size: 0.7rem; color: #5f7f9a; text-align: center;">
+    <i class="fas fa-globe"></i> Ian Gabriel M. Mestidio · Computer Engineering · Updated 2026
+  </div>
+</div>
+</body>
+</html>
